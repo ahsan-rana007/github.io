@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rana Ahsan – Data Engineering Portfolio</title>
+<meta name="description" content="Rana Ahsan is a Lead Unity developer building data pipelines and looking for data engineering internships.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f4f7;
+    --surface: #ffffff;
+    --ink: #1b2a41;
+    --muted: #55637a;
+    --line: #cfd7e2;
+    --teal: #0f766e;
+    --amber: #b7791f;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--body);
+  }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Header */
+  header { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .brand { font: 700 1.1rem var(--display); color: var(--ink); text-decoration: none; }
+  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem; }
+  nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 4.5rem 0 3.5rem; }
+  h1 {
+    font: 700 clamp(2.8rem, 8vw, 5.5rem)/1 var(--display);
+    letter-spacing: -0.03em;
+    margin: 0 0 1.25rem;
+  }
+  .lede { font-size: 1.3rem; max-width: 34em; margin: 0 0 1.75rem; color: var(--ink); }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: .7rem 1.25rem; border-radius: 6px;
+    font-weight: 600; text-decoration: none; border: 2px solid var(--ink);
+  }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.primary:hover { background: #26395a; }
+  .btn.ghost { color: var(--ink); background: transparent; }
+  .btn.ghost:hover { background: #e3e9f1; }
+
+  /* Pipeline: the one animated moment */
+  .pipeline { margin-top: 3.5rem; }
+  .pipeline h2 { font: 600 .95rem var(--body); color: var(--muted); margin: 0 0 1rem; }
+  .flow { display: flex; align-items: stretch; }
+  .node {
+    flex: 1 1 0; background: var(--surface); border: 1.5px solid var(--line);
+    border-radius: 8px; padding: 1rem 1.1rem; position: relative;
+    animation: light .5s ease forwards;
+  }
+  .node strong { display: block; font: 700 1.1rem var(--display); }
+  .node span { color: var(--muted); font-size: .95rem; }
+  .node:nth-child(1) { animation-delay: .3s; }
+  .node:nth-child(3) { animation-delay: 1.3s; }
+  .node:nth-child(5) { animation-delay: 2.3s; }
+  .link { flex: 0 0 56px; position: relative; align-self: center; height: 2px; background: var(--line); }
+  .link::after {
+    content: ""; position: absolute; inset: 0; background: var(--teal);
+    transform: scaleX(0); transform-origin: left; animation: fill .8s ease forwards;
+  }
+  .link:nth-child(2)::after { animation-delay: .6s; }
+  .link:nth-child(4)::after { animation-delay: 1.6s; }
+  @keyframes fill { to { transform: scale(1); } }
+  @keyframes light { to { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,118,110,.12); } }
+
+  /* Sections */
+  section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+  h2.title { font: 700 clamp(1.8rem, 4vw, 2.4rem)/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 1.5rem; }
+  .prose { max-width: 38em; }
+  .prose p { margin: 0 0 1rem; }
+
+  /* Projects */
+  .project { background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: 1.75rem; margin-bottom: 1.25rem; }
+  .project h3 { font: 700 1.4rem var(--display); margin: 0 0 .25rem; }
+  .status { display: inline-block; font-size: .85rem; font-weight: 600; padding: .1rem .6rem; border-radius: 99px; margin-bottom: .75rem; }
+  .status.live { background: #d7efe9; color: #0b5750; }
+  .status.next { background: #f7e9c9; color: #7a4f0e; }
+  .project p { margin: 0 0 1rem; max-width: 40em; }
+  .tags { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tags li { border: 1px solid var(--line); border-radius: 4px; padding: .1rem .6rem; font-size: .9rem; color: var(--muted); }
+
+  /* Timeline (a real sequence, so it gets a rail) */
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding-bottom: 1.75rem; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: calc(-1.5rem - 7px); top: .5rem;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--teal);
+  }
+  .timeline h3 { font: 700 1.2rem var(--display); margin: 0; }
+  .timeline .when { color: var(--muted); font-size: .95rem; margin: 0 0 .25rem; }
+
+  /* Skills + education */
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+  .cols h3 { font: 700 1.1rem var(--display); margin: 0 0 .5rem; }
+  .cols ul { margin: 0; padding-left: 1.1rem; }
+
+  footer { padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+
+  @media (max-width: 680px) {
+    .flow { flex-direction: column; }
+    .link { flex: 0 0 32px; width: 2px; height: 32px; align-self: center; }
+    .link::after { transform: scaleY(0); transform-origin: top; }
+    @keyframes fill { to { transform: scale(1); } }
+    .hero { padding-top: 3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .node, .link::after { animation-duration: .01s; animation-delay: 0s !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Rana Ahsan</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Rana Ahsan</h1>
+      <p class="lede">Lead Unity developer building my first data pipelines. I'm looking for a data engineering internship where I can move data from its source to where people can use it.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/rana-ahsan-0b1b58210/">LinkedIn</a>
+      </div>
+
+      <div class="pipeline" aria-label="Diagram of my weather data pipeline: weather API, then cleaning, then PostgreSQL">
+        <h2>My first pipeline: weather data</h2>
+        <div class="flow">
+          <div class="node"><strong>Weather API</strong><span>Fetch current conditions</span></div>
+          <div class="link" aria-hidden="true"></div>
+          <div class="node"><strong>Cleaning</strong><span>Tidy the raw response</span></div>
+          <div class="link" aria-hidden="true"></div>
+          <div class="node"><strong>PostgreSQL</strong><span>Store it in tables</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 class="title">About</h2>
+      <div class="prose">
+        <p>I'm a computer science graduate from Punjab, Pakistan. Since 2022 I've built software in Unity and C#, and I now lead Unity development at SAREMCO Tech in Lahore.</p>
+        <p>I'm moving into data engineering. I'm learning by building real projects, starting with a weather data pipeline, and publishing each one on GitHub.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2 class="title">Projects</h2>
+
+      <article class="project">
+        <h3>Weather data pipeline</h3>
+        <span class="status live">In progress</span>
+        <p>A pipeline that calls a weather API, cleans the response, and loads it into a PostgreSQL database.</p>
+        <ul class="tags"><li>API ingestion</li><li>Data cleaning</li><li>PostgreSQL</li><li>GitHub</li></ul>
+        <!-- TODO: replace YOUR_GITHUB_USERNAME and the repo name -->
+        <a class="btn ghost" href="https://github.com/YOUR_GITHUB_USERNAME/weather-pipeline">View code on GitHub</a>
+      </article>
+
+      <article class="project">
+        <h3>Online poker with friends</h3>
+        <span class="status next">Planned</span>
+        <p>A web app for playing poker with friends online, modeled on PokerNow.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2 class="title">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Lead Unity Developer, SAREMCO Tech Pvt. Ltd.</h3>
+          <p class="when">Aug 2023 to present · Lahore</p>
+          <!-- TODO: add one or two sentences about what you built or improved here -->
+        </li>
+        <li>
+          <h3>Unity 3D Developer, SabaSoft</h3>
+          <p class="when">Nov 2022 to Jul 2023</p>
+          <!-- TODO: add one or two sentences about what you built here -->
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2 class="title">Skills and education</h2>
+      <div class="cols">
+        <div>
+          <h3>Working skills</h3>
+          <ul><li>Unity 3D</li><li>C#</li><li>Object-oriented programming</li></ul>
+        </div>
+        <div>
+          <h3>Learning and building with</h3>
+          <ul><li>PostgreSQL</li><li>API data ingestion</li><li>Data cleaning</li></ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>BS Computer Science, Virtual University of Pakistan (2019 to 2023)</li>
+            <li>Unity Certified Associate: Game Developer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="title">Contact</h2>
+      <div class="prose">
+        <p>I'm applying for data engineering internships. The best way to reach me is LinkedIn or email.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/rana-ahsan-0b1b58210/">Message me on LinkedIn</a>
+          <!-- TODO: replace with your real GitHub username and email -->
+          <a class="btn ghost" href="https://github.com/YOUR_GITHUB_USERNAME">GitHub</a>
+          <a class="btn ghost" href="mailto:YOUR_EMAIL@example.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© Rana Ahsan. Hosted on GitHub Pages.</div>
+</footer>
+
+</body>
+</html>
